@@ -1,0 +1,157 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Student horoscope</title>
+<meta name="claude:search" content="A funny semester forecast for college students, one short prediction for each of the twelve zodiac signs with its date range. Scroll the cards to find your sign. Looks like a notebook page with highlighter marks. Also known as a campus horoscope or student zodiac forecast.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+  /* Layout: ruled-notebook page, one column on phones, a card grid on wider screens. Each sign is a card with its date range as a margin note. */
+  :root {
+    --bg: #eef2f8;
+    --ink: #14213d;
+    --muted: #4d5b7a;
+    --card: #ffffff;
+    --line: #cdd8ea;
+    --hi: #ffd23f;
+    --hi-ink: #14213d;
+    --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+    --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1a33; --ink: #e9eef9; --muted: #9eadcc; --card: #16264a; --line: #2a3d69;
+      --hi: #ffd23f; --hi-ink: #14213d; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1a33; --ink: #e9eef9; --muted: #9eadcc; --card: #16264a; --line: #2a3d69;
+    --hi: #ffd23f; --hi-ink: #14213d; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.55;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 28px 40px;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  header { margin-bottom: 28px; }
+  .kicker {
+    font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 10px;
+  }
+  h1 {
+    font-family: var(--font-display); font-weight: 800; font-size: clamp(2.2rem, 8vw, 3.8rem);
+    line-height: 1.02; margin: 0 0 14px; text-wrap: balance; letter-spacing: -.02em;
+  }
+  h1 mark {
+    background: linear-gradient(transparent 52%, var(--hi) 52%, var(--hi) 92%, transparent 92%);
+    color: inherit; padding: 0 .1em;
+  }
+  .lede { max-width: 56ch; color: var(--muted); margin: 0; }
+  .grid {
+    display: grid; gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    list-style: none; padding: 0; margin: 0;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 16px 18px 18px;
+    min-width: 0;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .sign {
+    font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; margin: 0;
+    display: flex; align-items: baseline; gap: 8px;
+  }
+  .glyph { font-size: 1.2rem; color: var(--muted); font-family: "Segoe UI Symbol", "Noto Sans Symbols", system-ui, sans-serif; }
+  .dates {
+    font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    background: var(--hi); color: var(--hi-ink); padding: 2px 8px; border-radius: 3px;
+    white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .card p { margin: 0; overflow-wrap: anywhere; }
+  .everyone {
+    margin-top: 22px; padding: 18px 20px; border: 2px dashed var(--line); border-radius: 6px;
+  }
+  .everyone h2 {
+    font-family: var(--font-display); font-size: 1.1rem; margin: 0 0 6px;
+  }
+  .everyone p { margin: 0; color: var(--muted); }
+  @media (prefers-reduced-motion: no-preference) {
+    .card { transition: transform .15s ease; }
+    .card:hover { transform: translateY(-2px); }
+  }
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="kicker">Semester forecast</p>
+    <h1>Student <mark>horoscope</mark></h1>
+    <p class="lede">Find your sign and see what this semester has in store. Results may vary, especially during exam week.</p>
+  </header>
+
+  <ul class="grid">
+    <li class="card">
+      <div class="top"><h2 class="sign"><span class="glyph" aria-hidden="true">&#9809;&#xFE0E;</span>Capricorn</h2><span class="dates">Dec 22 – Jan 19</span></div>
+      <p>A new vending machine has already entered your life... Your money is nervous but your cravings are celebrating.</p>
+    </li>
+    <li class="card">
+      <div class="top"><h2 class="sign"><span class="glyph" aria-hidden="true">&#9810;&#xFE0E;</span>Aquarius</h2><span class="dates">Jan 20 – Feb 18</span></div>
+      <p>Someone will claim that they have just started to study but they are secretly revising the last chapter for the third time.</p>
+    </li>
+    <li class="card">
+      <div class="top"><h2 class="sign"><span class="glyph" aria-hidden="true">&#9811;&#xFE0E;</span>Pisces</h2><span class="dates">Feb 19 – Mar 20</span></div>
+      <p>Your semester will have more presentations than actual lectures... A Canva subscription might be necessary.</p>
+    </li>
+    <li class="card">
+      <div class="top"><h2 class="sign"><span class="glyph" aria-hidden="true">&#9800;&#xFE0E;</span>Aries</h2><span class="dates">Mar 21 – Apr 19</span></div>
+      <p>You will spend 80 Rs. just for one xerox just to unlock online payment... Start carrying cash.</p>
+    </li>
+    <li class="card">
+      <div class="top"><h2 class="sign"><span class="glyph" aria-hidden="true">&#9801;&#xFE0E;</span>Taurus</h2><span class="dates">Apr 20 – May 20</span></div>
+      <p>Your body will attend the lecture, but your soul will be fast asleep... You just imagined the subject.</p>
+    </li>
+    <li class="card">
+      <div class="top"><h2 class="sign"><span class="glyph" aria-hidden="true">&#9802;&#xFE0E;</span>Gemini</h2><span class="dates">May 21 – Jun 20</span></div>
+      <p>A guest lecture on your way... You are wondering if the attendance is compulsory.</p>
+    </li>
+    <li class="card">
+      <div class="top"><h2 class="sign"><span class="glyph" aria-hidden="true">&#9803;&#xFE0E;</span>Cancer</h2><span class="dates">Jun 21 – Jul 22</span></div>
+      <p>You will perform experiments on expensive equipment just to get wrong readings... The professor will tell you to perform it again.</p>
+    </li>
+    <li class="card">
+      <div class="top"><h2 class="sign"><span class="glyph" aria-hidden="true">&#9804;&#xFE0E;</span>Leo</h2><span class="dates">Jul 23 – Aug 22</span></div>
+      <p>Expect unexpected surprises... Professors who might give you surprise tests.</p>
+    </li>
+    <li class="card">
+      <div class="top"><h2 class="sign"><span class="glyph" aria-hidden="true">&#9805;&#xFE0E;</span>Virgo</h2><span class="dates">Aug 23 – Sep 22</span></div>
+      <p>Trust your instincts... Except when they tell you that you can finish an entire syllabus in a single night.</p>
+    </li>
+    <li class="card">
+      <div class="top"><h2 class="sign"><span class="glyph" aria-hidden="true">&#9806;&#xFE0E;</span>Libra</h2><span class="dates">Sep 23 – Oct 22</span></div>
+      <p>You will learn that "I'll do it tomorrow" is not a reliable strategy for a project.</p>
+    </li>
+    <li class="card">
+      <div class="top"><h2 class="sign"><span class="glyph" aria-hidden="true">&#9807;&#xFE0E;</span>Scorpio</h2><span class="dates">Oct 23 – Nov 21</span></div>
+      <p>The spotlight is yours even... If you don't know the answer just hope the professor doesn't ask you.</p>
+    </li>
+    <li class="card">
+      <div class="top"><h2 class="sign"><span class="glyph" aria-hidden="true">&#9808;&#xFE0E;</span>Sagittarius</h2><span class="dates">Nov 22 – Dec 21</span></div>
+      <p>By the time you decide whether to study, sleep or scroll, the opportunity to do all four will be gone.</p>
+    </li>
+  </ul>
+
+  <section class="everyone">
+    <h2>For everyone</h2>
+    <p>The stars promise that everything will eventually fall into place. Just don't ask when.</p>
+  </section>
+</div>
+
+</body></html>
